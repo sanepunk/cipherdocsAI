@@ -6,6 +6,7 @@ import { useState, useRef } from "react";
 import Spinner from "@/app/components/Spinner";
 import Link from "next/link";
 import AIPoweredAnalysis from "@/app/components/AIPoweredAnalysis";
+import VerificationTrustScore from "@/app/components/VerificationTrustScore";
 
 function cn(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -301,11 +302,21 @@ export default function VerifyCertificatePage() {
           </div>
         </div>
         {result && result.status !== "error" && (
-          <AIPoweredAnalysis
-            certId={certId}
-            verificationResult={result}
-            file={file}
-          />
+          <>
+            <AIPoweredAnalysis
+              certId={certId}
+              verificationResult={result}
+              file={file}
+            />
+            
+            {/* Trust Score Section */}
+            <div className="mt-8 max-w-6xl mx-auto">
+              <VerificationTrustScore 
+                originalCertificateId={certId} 
+                verificationFile={file}
+              />
+            </div>
+          </>
         )}
       </div>
     </main>
